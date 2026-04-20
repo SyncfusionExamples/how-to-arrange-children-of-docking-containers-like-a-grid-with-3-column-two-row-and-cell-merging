@@ -1,33 +1,39 @@
-# Arrange Docking Containers Like a Grid with 3 Columns, 2 Rows, and Cell Merging
+# Working with WPF DockingManager and Multiple Docked Views
 
-This sample demonstrates how to arrange the child windows of Syncfusion’s WPF DockingManager in a **grid‑style layout** with **three columns, two rows, and merged cells**. It shows how docking containers can be positioned and grouped to closely resemble a traditional Grid layout while still supporting docking behavior.
+This sample demonstrates how to use the **Syncfusion WPF DockingManager** to create an IDE‑like interface with multiple docked panes. It shows how different views such as Solution Explorer, Property Grid, TreeView, and a PDF Viewer can be arranged and docked relative to one another within a single window.
 
 ## Overview
-This example illustrates how to achieve a complex layout by docking multiple child panes inside a DockingManager such that they form a structured grid arrangement. The layout includes multiple vertically and horizontally aligned panes, along with merged regions where a single docked window spans multiple rows or columns.
+This example illustrates how DockingManager can be used to build a flexible docking layout by hosting multiple `ContentControl` elements and configuring their docking behavior through attached properties. Each docked pane is positioned using properties such as docking side and target pane, allowing the layout to resemble a development environment or tool‑based workspace.
 
-By controlling the docking order and alignment, the sample demonstrates how DockingManager can be used to build dashboard‑style or workspace‑style interfaces without explicitly using a Grid control.
+The layout is fully managed by DockingManager, enabling automatic arrangement, resizing, and docking behavior without manual layout calculations.
 
 ## What This Sample Demonstrates
-- How to arrange docked child windows in a grid‑like structure
-- How to create layouts with three columns and two rows using docking containers
-- How to merge cells by allowing a docked window to span across multiple regions
-- How to control docking positions using docking sides and relative alignment
-- How to build complex WPF layouts using DockingManager instead of Grid
+- How to host multiple docked panes using DockingManager
+- How to position docked windows on different sides (Top, Right)
+- How to dock panes relative to other panes using target names
+- How to combine different Syncfusion controls within docked views
+- How to create an IDE‑style layout using pure XAML configuration
 
 ## Key Controls Used
-- **DockingManager**: Manages dockable child containers and layout behavior
-- **ContentControl / UserControl**: Represents the content hosted within each docked pane
-- **Border / Panel elements**: Provide visual boundaries for docked regions
+- **DockingManager**: Manages docking layout, resizing, and pane relationships
+- **ContentControl**: Acts as a container for individual docked views
+- **PropertyGrid**: Displays editable property information
+- **TreeViewAdv**: Shows hierarchical data within a docked pane
+- **PdfViewerControl**: Displays PDF documents inside a docked window
 
 ## How It Works
-1. Multiple child windows are added to the DockingManager.
-2. Each window is docked to a specific side or relative position to form rows and columns.
-3. Selected docked windows are configured to span across adjacent regions, effectively merging cells.
-4. The DockingManager automatically manages layout resizing and docking behavior.
+1. Each docked pane is defined as a `ContentControl` inside the DockingManager.
+2. Docking headers are set using `DockingManager.Header`.
+3. Pane positions are controlled using `SideInDockedMode`.
+4. Relative docking is achieved through `TargetNameInDockedMode`.
+5. DockingManager automatically handles layout arrangement and resizing.
 
 ## Benefits
-- Enables grid‑like layouts without directly using a WPF Grid
-- Supports flexible docking, resizing, and rearrangement
-- Ideal for advanced dashboards, IDE‑style layouts, and tool‑based applications
+- Creates professional, IDE‑style docking interfaces
+- Eliminates the need for manual layout management
+- Supports complex pane relationships using declarative XAML
+- Easily extensible with additional docked views
+- Suitable for development tools, dashboards, and document‑based applications
 
-This approach is useful when you need both structured layouts and interactive docking behavior within the same WPF application.
+This approach is ideal for WPF applications that require flexible docking layouts with multiple interactive tool windows.
+``
